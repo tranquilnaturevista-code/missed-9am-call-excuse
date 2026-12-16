@@ -14,10 +14,20 @@ ENTRY = (
 )
 
 
+def validate_entry(text: str) -> str:
+    """Return the entry unchanged after checking the bounty gate."""
+    if not 1 <= len(text) <= 120:
+        raise ValueError("entry must be 1-120 characters")
+    if "\n" in text or not text.strip():
+        raise ValueError("entry must be one non-empty line")
+    return text
+
+
 def main() -> None:
+    entry = validate_entry(ENTRY)
     output = Path("/output/entry.txt")
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(ENTRY + "\n", encoding="utf-8")
+    output.write_text(entry + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
